@@ -1,0 +1,6 @@
+[
+  { "Name": "Web browser", "Match": "^(Google Chrome|Microsoft Edge|Mozilla Firefox)$" },
+  { "Name": "Microsoft 365 apps", "Match": "^Microsoft 365 Apps|^Microsoft Office (Professional|Standard|Home)" },
+  { "Name": "Microsoft Teams", "Match": "^MSTeams$|^Microsoft Teams( \\(work or school\\)| classic)?$" },
+  { "Name": "VPN client", "Match": "GlobalProtect|AnyConnect|FortiClient|WireGuard|OpenVPN" }
+]

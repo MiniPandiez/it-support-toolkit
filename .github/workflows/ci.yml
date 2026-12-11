@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]   # Windows PowerShell 5.1 and PowerShell 7
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit and integration tests
+        run: ./tests/Run-Tests.ps1 -Integration
+      - name: Full check on the CI machine
+        run: ./Invoke-WorkstationCheck.ps1 -OutputDirectory reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-report-${{ matrix.shell }}
+          path: reports/
